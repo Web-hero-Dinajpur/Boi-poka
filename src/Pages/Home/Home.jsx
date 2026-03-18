@@ -1,9 +1,15 @@
 import React from 'react';
+import Bannar from '../../Components/Bannar/Bannar';
+import Books from '../Books/Books';
+import { useLoaderData } from 'react-router';
 
 const Home = () => {
+    const data = useLoaderData()
+    // console.log(data)
     return (
         <div>
-            <h1>Hello home pages</h1>
+            <Bannar></Bannar>
+            <Books data={data}></Books>
         </div>
     );
 };
