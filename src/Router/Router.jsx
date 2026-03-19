@@ -4,6 +4,7 @@ import ErrorPage from '../Pages/ErrorPage/ErrorPage'
 import Home from '../Pages/Home/Home'
 import About from '../Pages/About/About'
 import BookDetails from '../Pages/BookDetails/BookDetails'
+import ReadList from '../Pages/ReadList/ReadList'
 
 export const router = createBrowserRouter([
   {
@@ -18,13 +19,18 @@ export const router = createBrowserRouter([
         Component: Home
       },
       {
-        path:'/about',
-        Component:About,
+        path: '/about',
+        Component: About,
       },
       {
-        path:'/bookdetails/:id',
-        loader:()=>fetch('./Books.json'),
-        Component:BookDetails,
+        path: '/readlist',
+        loader: () => fetch('./Books.json'),
+        Component: ReadList,
+      },
+      {
+        path: '/bookdetails/:id',
+        loader: () => fetch('./Books.json'),
+        Component: BookDetails,
       }
     ]
   }
